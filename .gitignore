@@ -5,7 +5,6 @@
 .packages
 build/
 # If you're building an application, you may want to check-in your pubspec.lock
-pubspec.lock
 
 # Directory created by dartdoc
 # If you don't generate documentation locally you can remove this line.
@@ -25,3 +24,11 @@ doc/api/
 
 .flutter-plugins
 .flutter-plugins-dependencies
+
+# Archivos de configuración local
+.idea/
+*.iml
+
+# Archivos generados por Flutter
+.dart_tool/
+build/
