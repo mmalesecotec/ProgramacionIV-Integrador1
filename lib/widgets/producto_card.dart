@@ -1,9 +1,11 @@
-
 // Importamos los componentes de Flutter
 import 'package:flutter/material.dart';
 
 // Importamos el modelo de producto
 import '../models/producto.dart';
+
+// Importamos la pantalla de detalle del producto
+import '../screens/detalle_producto_screen.dart';
 
 // Widget encargado de mostrar la tarjeta de un producto
 class ProductoCard extends StatelessWidget {
@@ -31,10 +33,22 @@ class ProductoCard extends StatelessWidget {
         // Descripción del producto
         subtitle: Text(producto.descripcion),
 
-        // Precio del producto con dos decimales
+        // Precio del producto
         trailing: Text(
           '\$${producto.precio.toStringAsFixed(2)}',
         ),
+
+        // Al presionar la tarjeta se abre el detalle
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => DetalleProductoScreen(
+                producto: producto,
+              ),
+            ),
+          );
+        },
       ),
     );
   }
