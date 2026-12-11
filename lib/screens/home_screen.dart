@@ -14,8 +14,25 @@ import '../widgets/producto_card.dart';
 import 'carrito_screen.dart';
 
 // Pantalla principal del catálogo de productos
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+
+  // Categoría seleccionada inicialmente
+  String categoriaSeleccionada = 'Todos';
+
+  // Categorías disponibles
+  final List<String> categorias = [
+    'Todos',
+    'Computadoras',
+    'Accesorios',
+    'Otros',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +40,12 @@ class HomeScreen extends StatelessWidget {
     // Obtenemos la lista de productos desde el servicio
     final List<Producto> productos =
         ProductoService().obtenerProductos();
+        // Filtramos los productos según la categoría seleccionada
+final List<Producto> productosFiltrados =
+    categoriaSeleccionada == 'Todos'
+        ? productos
+        : productos.where((producto) =>
+            producto.categoria == categoriaSeleccionada).toList();
 
     return Scaffold(
 
@@ -49,38 +72,69 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-      // Mostramos los productos en una cuadrícula
-body: GridView.builder(
+            body: Column(
+        children: [
 
-  // Espacio alrededor del catálogo
-  padding: const EdgeInsets.all(10),
+                    // Filtros por categorías
+          Padding(
+            padding: const EdgeInsets.all(10),
+            child: GridView.count(
+              crossAxisCount: 2,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 8,
+              childAspectRatio: 4,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
 
-  // Configuración de la cuadrícula
-  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-
-    // Cantidad de columnas
-    crossAxisCount: 2,
-
-    // Separación horizontal
-    crossAxisSpacing: 10,
-
-    // Separación vertical
-    mainAxisSpacing: 10,
-
-    // Proporción de las tarjetas
-    childAspectRatio: 0.8,
+              children: categorias.map((categoria) {
+                return ChoiceChip(
+  label: Center(
+    child: Text(categoria),
   ),
+  padding: EdgeInsets.zero,
+  labelPadding: EdgeInsets.zero,
+  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  showCheckmark: false,
+                  selected: categoriaSeleccionada == categoria,
+                  onSelected: (seleccionado) {
+                    setState(() {
+                      categoriaSeleccionada = categoria;
+                    });
+                  },
+                );
+              }).toList(),
+            ),
+          ),
 
-  // Cantidad de productos disponibles
-  itemCount: productos.length,
+          // Mostramos los productos filtrados
+          Expanded(
+            child: GridView.builder(
 
-  // Construimos una tarjeta para cada producto
-  itemBuilder: (context, index) {
-    return ProductoCard(
-      producto: productos[index],
-    );
-  },
-),
+              // Espacio alrededor del catálogo
+              padding: const EdgeInsets.all(10),
+
+              // Configuración de la cuadrícula
+              gridDelegate:
+                  const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                childAspectRatio: 0.8,
+              ),
+
+              // Cantidad de productos filtrados
+              itemCount: productosFiltrados.length,
+
+              // Construimos una tarjeta para cada producto
+              itemBuilder: (context, index) {
+                return ProductoCard(
+                  producto: productosFiltrados[index],
+                );
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
