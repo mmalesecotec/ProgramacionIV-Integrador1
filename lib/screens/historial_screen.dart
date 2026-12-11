@@ -69,12 +69,27 @@ class HistorialScreen extends StatelessWidget {
                         // Mostramos los productos comprados
                         for (final producto in pedido.productos)
                           ListTile(
-                            leading: Image.asset(
-                              producto.imagen,
-                              width: 45,
-                              height: 45,
-                              fit: BoxFit.contain,
-                            ),
+                                                        // Imagen local o externa del producto
+                            leading: producto.imagen.startsWith('https://')
+                                ? Image.network(
+                                    producto.imagen,
+                                    width: 45,
+                                    height: 45,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return const Icon(
+                                        Icons.image_not_supported,
+                                        size: 45,
+                                        color: Colors.grey,
+                                      );
+                                    },
+                                  )
+                                : Image.asset(
+                                    producto.imagen,
+                                    width: 45,
+                                    height: 45,
+                                    fit: BoxFit.contain,
+                                  ),
                             title: Text(producto.nombre),
                             trailing: Text(
                               '\$${producto.precio.toStringAsFixed(2)}',

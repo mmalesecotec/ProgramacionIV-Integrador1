@@ -19,4 +19,29 @@ class Producto {
     required this.imagen,
     required this.categoria,
   });
+    // Convierte los datos JSON de la API en un producto
+  factory Producto.fromJson(Map<String, dynamic> json) {
+    // Adaptamos las categorías de la API a nuestro catálogo
+    String categoria;
+
+    switch (json['category']) {
+      case 'laptops':
+        categoria = 'Computadoras';
+        break;
+      case 'mobile-accessories':
+        categoria = 'Accesorios';
+        break;
+      default:
+        categoria = 'Otros';
+    }
+
+    return Producto(
+      id: 1000 + (json['id'] as int),
+      nombre: json['title'],
+      descripcion: json['description'],
+      precio: (json['price'] as num).toDouble(),
+      imagen: json['thumbnail'],
+      categoria: categoria,
+    );
+  }
 }

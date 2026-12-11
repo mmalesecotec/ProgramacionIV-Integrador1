@@ -34,12 +34,24 @@ class ProductoCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
 
-            // Imagen del producto
+                        // Imagen local o externa del producto
             Expanded(
-              child: Image.asset(
-                producto.imagen,
-                fit: BoxFit.contain,
-              ),
+              child: producto.imagen.startsWith('https://')
+                  ? Image.network(
+                      producto.imagen,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) {
+                        return const Icon(
+                          Icons.image_not_supported,
+                          size: 50,
+                          color: Colors.grey,
+                        );
+                      },
+                    )
+                  : Image.asset(
+                      producto.imagen,
+                      fit: BoxFit.contain,
+                    ),
             ),
 
             const SizedBox(height: 8),

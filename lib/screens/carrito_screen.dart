@@ -35,13 +35,27 @@ class CarritoScreen extends StatelessWidget {
 
                       return Card(
                         child: ListTile(
-                          // Imagen del producto
-                          leading: Image.asset(
-                            producto.imagen,
-                            width: 50,
-                            height: 50,
-                            fit: BoxFit.contain,
-                          ),
+                                                    // Imagen local o externa del producto
+                          leading: producto.imagen.startsWith('https://')
+                              ? Image.network(
+                                  producto.imagen,
+                                  width: 50,
+                                  height: 50,
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return const Icon(
+                                      Icons.image_not_supported,
+                                      size: 50,
+                                      color: Colors.grey,
+                                    );
+                                  },
+                                )
+                              : Image.asset(
+                                  producto.imagen,
+                                  width: 50,
+                                  height: 50,
+                                  fit: BoxFit.contain,
+                                ),
 
                           // Nombre del producto
                           title: Text(producto.nombre),

@@ -1,3 +1,7 @@
+// Librerías para consumir la API y convertir datos JSON
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
 // Importamos el modelo de producto
 import '../models/producto.dart';
 
@@ -41,4 +45,44 @@ class ProductoService {
       ),
     ];
   }
+   // Método para obtener productos desde DummyJSON
+  Future<List<Producto>> obtenerProductosApi() async {
+    List<Producto> productos = [];
+
+    // Categorías tecnológicas que consultaremos
+    List<String> categorias = [
+      'laptops',
+      'mobile-accessories',
+      'smartphones',
+    ];
+
+    for (String categoria in categorias) {
+      try {
+        // Dirección de la API
+        final url = Uri.parse(
+          'https://dummyjson.com/products/category/$categoria?limit=5',
+        );
+
+        // Realizamos la solicitud HTTP
+        final respuesta = await http.get(url).timeout(
+          const Duration(seconds: 5),
+        );
+
+        // Verificamos que la solicitud sea exitosa
+        if (respuesta.statusCode == 200) {
+          final datos = jsonDecode(respuesta.body);
+
+          // Convertimos los datos JSON en productos
+          for (var item in datos['products']) {
+            productos.add(Producto.fromJson(item));
+          }
+        }
+      } catch (e) {
+        // Controlamos los errores de conexión
+        print('Error al obtener productos: $e');
+      }
+    }
+
+    return productos;
+  } 
 }

@@ -38,13 +38,26 @@ class DetalleProductoScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            // Imagen del producto
+                        // Imagen local o externa del producto
             Center(
-              child: Image.asset(
-                producto.imagen,
-                height: 200,
-                fit: BoxFit.contain,
-              ),
+              child: producto.imagen.startsWith('https://')
+                  ? Image.network(
+                      producto.imagen,
+                      height: 200,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) {
+                        return const Icon(
+                          Icons.image_not_supported,
+                          size: 100,
+                          color: Colors.grey,
+                        );
+                      },
+                    )
+                  : Image.asset(
+                      producto.imagen,
+                      height: 200,
+                      fit: BoxFit.contain,
+                    ),
             ),
 
             const SizedBox(height: 20),

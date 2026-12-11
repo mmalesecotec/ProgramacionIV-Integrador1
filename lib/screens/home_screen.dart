@@ -35,11 +35,34 @@ class _HomeScreenState extends State<HomeScreen> {
     'Accesorios',
     'Otros',
   ];
+    // Cargamos inicialmente los productos locales
+  final List<Producto> productos =
+      ProductoService().obtenerProductos();
+
+  // Método que se ejecuta al iniciar la pantalla
+  @override
+  void initState() {
+    super.initState();
+    cargarProductosApi();
+  }
+
+  // Obtenemos los productos externos de DummyJSON
+  Future<void> cargarProductosApi() async {
+    final productosApi =
+        await ProductoService().obtenerProductosApi();
+
+    // Verificamos que la pantalla continúe activa
+    if (!mounted) return;
+
+    // Agregamos los productos externos al catálogo
+    setState(() {
+      productos.addAll(productosApi);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Obtenemos la lista de productos desde el servicio
-    final List<Producto> productos = ProductoService().obtenerProductos();
+    
     // Filtramos los productos según la categoría seleccionada
     final List<Producto> productosFiltrados = categoriaSeleccionada == 'Todos'
         ? productos
