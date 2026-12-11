@@ -13,38 +13,28 @@ class CarritoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     // Obtenemos la información del carrito
     final carrito = context.watch<CarritoProvider>();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Carrito de compras'),
-      ),
+      appBar: AppBar(title: const Text('Carrito de compras')),
 
       body: Column(
         children: [
-
           // Mostramos los productos agregados al carrito
           Expanded(
             child: carrito.productos.isEmpty
-
                 // Mensaje cuando el carrito está vacío
-                ? const Center(
-                    child: Text('El carrito está vacío'),
-                  )
-
+                ? const Center(child: Text('El carrito está vacío'))
                 // Lista de productos del carrito
                 : ListView.builder(
                     itemCount: carrito.productos.length,
                     itemBuilder: (context, index) {
-
                       // Obtenemos el producto de la lista
                       final producto = carrito.productos[index];
 
                       return Card(
                         child: ListTile(
-
                           // Imagen del producto
                           leading: Image.asset(
                             producto.imagen,
@@ -81,10 +71,7 @@ class CarritoScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Text(
               'Total: \$${carrito.total.toStringAsFixed(2)}',
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
           ),
 
@@ -98,56 +85,56 @@ class CarritoScreen extends StatelessWidget {
             child: const Text('Vaciar carrito'),
           ),
           // Botón para finalizar la compra
-ElevatedButton.icon(
-  icon: const Icon(Icons.shopping_cart_checkout),
-  label: const Text('Finalizar compra'),
-  onPressed: carrito.productos.isEmpty
-      ? null
-      : () {
-          // Mostramos la ventana de confirmación
-          showDialog(
-            context: context,
-            builder: (dialogContext) {
-              return AlertDialog(
-                title: const Text('Confirmar compra'),
-                content: Text(
-                  '¿Desea finalizar la compra por un total de '
-                  '\$${carrito.total.toStringAsFixed(2)}?',
-                ),
-                actions: [
-                  // Botón para cancelar la compra
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(dialogContext);
-                    },
-                    child: const Text('Cancelar'),
-                  ),
-
-                  // Botón para confirmar la compra
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(dialogContext);
-
-                      // Vaciamos el carrito
-                      carrito.vaciarCarrito();
-
-                      // Mostramos un mensaje de confirmación
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
+          ElevatedButton.icon(
+            icon: const Icon(Icons.shopping_cart_checkout),
+            label: const Text('Finalizar compra'),
+            onPressed: carrito.productos.isEmpty
+                ? null
+                : () {
+                    // Mostramos la ventana de confirmación
+                    showDialog(
+                      context: context,
+                      builder: (dialogContext) {
+                        return AlertDialog(
+                          title: const Text('Confirmar compra'),
                           content: Text(
-                            '¡Compra realizada correctamente!',
+                            '¿Desea finalizar la compra por un total de '
+                            '\$${carrito.total.toStringAsFixed(2)}?',
                           ),
-                        ),
-                      );
-                    },
-                    child: const Text('Confirmar'),
-                  ),
-                ],
-              );
-            },
-          );
-        },
-),
+                          actions: [
+                            // Botón para cancelar la compra
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pop(dialogContext);
+                              },
+                              child: const Text('Cancelar'),
+                            ),
+
+                            // Botón para confirmar la compra
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pop(dialogContext);
+
+                                // Registramos el pedido y vaciamos el carrito
+                                carrito.finalizarCompra();
+
+                                // Mostramos un mensaje de confirmación
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      '¡Compra realizada correctamente!',
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: const Text('Confirmar'),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+          ),
           const SizedBox(height: 20),
         ],
       ),

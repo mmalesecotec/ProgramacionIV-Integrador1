@@ -13,6 +13,9 @@ import '../widgets/producto_card.dart';
 // Importamos la pantalla del carrito de compras
 import 'carrito_screen.dart';
 
+// Importamos la pantalla del historial de compras
+import 'historial_screen.dart';
+
 // Pantalla principal del catálogo de productos
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,7 +25,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   // Categoría seleccionada inicialmente
   String categoriaSeleccionada = 'Todos';
 
@@ -36,46 +38,53 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     // Obtenemos la lista de productos desde el servicio
-    final List<Producto> productos =
-        ProductoService().obtenerProductos();
-        // Filtramos los productos según la categoría seleccionada
-final List<Producto> productosFiltrados =
-    categoriaSeleccionada == 'Todos'
+    final List<Producto> productos = ProductoService().obtenerProductos();
+    // Filtramos los productos según la categoría seleccionada
+    final List<Producto> productosFiltrados = categoriaSeleccionada == 'Todos'
         ? productos
-        : productos.where((producto) =>
-            producto.categoria == categoriaSeleccionada).toList();
+        : productos
+              .where((producto) => producto.categoria == categoriaSeleccionada)
+              .toList();
 
     return Scaffold(
-
       // Barra superior de la aplicación
       appBar: AppBar(
         title: const Text('Catálogo Tienda'),
 
         // Botón para acceder al carrito de compras
         actions: [
+          // Botón para acceder al historial de compras
+          IconButton(
+            icon: const Icon(Icons.history),
+            tooltip: 'Historial de compras',
+            onPressed: () {
+              // Abrimos la pantalla del historial
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const HistorialScreen(),
+                ),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.shopping_cart),
 
             onPressed: () {
-
               // Abrimos la pantalla del carrito
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const CarritoScreen(),
-                ),
+                MaterialPageRoute(builder: (context) => const CarritoScreen()),
               );
             },
           ),
         ],
       ),
 
-            body: Column(
+      body: Column(
         children: [
-
-                    // Filtros por categorías
+          // Filtros por categorías
           Padding(
             padding: const EdgeInsets.all(10),
             child: GridView.count(
@@ -88,13 +97,11 @@ final List<Producto> productosFiltrados =
 
               children: categorias.map((categoria) {
                 return ChoiceChip(
-  label: Center(
-    child: Text(categoria),
-  ),
-  padding: EdgeInsets.zero,
-  labelPadding: EdgeInsets.zero,
-  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-  showCheckmark: false,
+                  label: Center(child: Text(categoria)),
+                  padding: EdgeInsets.zero,
+                  labelPadding: EdgeInsets.zero,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  showCheckmark: false,
                   selected: categoriaSeleccionada == categoria,
                   onSelected: (seleccionado) {
                     setState(() {
@@ -109,13 +116,11 @@ final List<Producto> productosFiltrados =
           // Mostramos los productos filtrados
           Expanded(
             child: GridView.builder(
-
               // Espacio alrededor del catálogo
               padding: const EdgeInsets.all(10),
 
               // Configuración de la cuadrícula
-              gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 10,
                 mainAxisSpacing: 10,
@@ -127,9 +132,7 @@ final List<Producto> productosFiltrados =
 
               // Construimos una tarjeta para cada producto
               itemBuilder: (context, index) {
-                return ProductoCard(
-                  producto: productosFiltrados[index],
-                );
+                return ProductoCard(producto: productosFiltrados[index]);
               },
             ),
           ),
