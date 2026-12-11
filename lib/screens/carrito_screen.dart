@@ -1,0 +1,106 @@
+// Importamos los componentes de Flutter
+import 'package:flutter/material.dart';
+
+// Importamos la dependencia Provider
+import 'package:provider/provider.dart';
+
+// Importamos el administrador del carrito
+import '../providers/carrito_provider.dart';
+
+// Pantalla encargada de mostrar el carrito de compras
+class CarritoScreen extends StatelessWidget {
+  const CarritoScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+
+    // Obtenemos la información del carrito
+    final carrito = context.watch<CarritoProvider>();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Carrito de compras'),
+      ),
+
+      body: Column(
+        children: [
+
+          // Mostramos los productos agregados al carrito
+          Expanded(
+            child: carrito.productos.isEmpty
+
+                // Mensaje cuando el carrito está vacío
+                ? const Center(
+                    child: Text('El carrito está vacío'),
+                  )
+
+                // Lista de productos del carrito
+                : ListView.builder(
+                    itemCount: carrito.productos.length,
+                    itemBuilder: (context, index) {
+
+                      // Obtenemos el producto de la lista
+                      final producto = carrito.productos[index];
+
+                      return Card(
+                        child: ListTile(
+
+                          // Imagen del producto
+                          leading: Image.asset(
+                            producto.imagen,
+                            width: 50,
+                            height: 50,
+                            fit: BoxFit.contain,
+                          ),
+
+                          // Nombre del producto
+                          title: Text(producto.nombre),
+
+                          // Precio del producto
+                          subtitle: Text(
+                            '\$${producto.precio.toStringAsFixed(2)}',
+                          ),
+
+                          // Botón para eliminar el producto
+                          trailing: IconButton(
+                            icon: const Icon(Icons.delete),
+                            onPressed: () {
+                              carrito.eliminarProducto(producto);
+                            },
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+
+          const Divider(),
+
+          // Mostramos el total de la compra
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              'Total: \$${carrito.total.toStringAsFixed(2)}',
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+
+          // Botón para eliminar todos los productos
+          ElevatedButton(
+            onPressed: carrito.productos.isEmpty
+                ? null
+                : () {
+                    carrito.vaciarCarrito();
+                  },
+            child: const Text('Vaciar carrito'),
+          ),
+
+          const SizedBox(height: 20),
+        ],
+      ),
+    );
+  }
+}

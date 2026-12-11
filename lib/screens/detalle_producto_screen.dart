@@ -1,8 +1,14 @@
 // Importamos los componentes de Flutter
 import 'package:flutter/material.dart';
 
+// Importamos la dependencia Provider
+import 'package:provider/provider.dart';
+
 // Importamos el modelo de producto
 import '../models/producto.dart';
+
+// Importamos el administrador del carrito
+import '../providers/carrito_provider.dart';
 
 // Pantalla encargada de mostrar el detalle del producto
 class DetalleProductoScreen extends StatelessWidget {
@@ -25,23 +31,21 @@ class DetalleProductoScreen extends StatelessWidget {
         title: Text(producto.nombre),
       ),
 
-      // Contenido de la pantalla
       body: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            // Mostramos la imagen del producto seleccionado
-Center(
-  child: Image.asset(
-    producto.imagen,
-    width: 200,
-    height: 200,
-    fit: BoxFit.contain,
-  ),
-),
+            // Imagen del producto
+            Center(
+              child: Image.asset(
+                producto.imagen,
+                height: 200,
+                fit: BoxFit.contain,
+              ),
+            ),
 
             const SizedBox(height: 20),
 
@@ -62,14 +66,38 @@ Center(
               style: const TextStyle(fontSize: 18),
             ),
 
-            const SizedBox(height: 15),
+            const SizedBox(height: 20),
 
             // Precio del producto
             Text(
               '\$${producto.precio.toStringAsFixed(2)}',
               style: const TextStyle(
-                fontSize: 22,
+                fontSize: 24,
                 fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            // Botón para agregar el producto al carrito
+            Center(
+              child: ElevatedButton.icon(
+                icon: const Icon(Icons.shopping_cart),
+                label: const Text('Agregar al carrito'),
+
+                onPressed: () {
+
+                  // Agregamos el producto al carrito
+                  context.read<CarritoProvider>()
+                      .agregarProducto(producto);
+
+                  // Mostramos un mensaje de confirmación
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Producto agregado al carrito'),
+                    ),
+                  );
+                },
               ),
             ),
           ],
