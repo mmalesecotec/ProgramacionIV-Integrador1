@@ -24,8 +24,13 @@ class ProductoCard extends StatelessWidget {
     return Card(
       child: ListTile(
 
-        // Icono provisional del producto
-        leading: const Icon(Icons.shopping_bag),
+        // Imagen del producto
+leading: Image.asset(
+  producto.imagen,
+  width: 60,
+  height: 60,
+  fit: BoxFit.contain,
+),
 
         // Nombre del producto
         title: Text(producto.nombre),

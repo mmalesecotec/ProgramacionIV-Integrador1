@@ -33,13 +33,15 @@ class DetalleProductoScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            // Icono provisional del producto
-            const Center(
-              child: Icon(
-                Icons.shopping_bag,
-                size: 120,
-              ),
-            ),
+            // Mostramos la imagen del producto seleccionado
+Center(
+  child: Image.asset(
+    producto.imagen,
+    width: 200,
+    height: 200,
+    fit: BoxFit.contain,
+  ),
+),
 
             const SizedBox(height: 20),
 

@@ -12,28 +12,28 @@ class ProductoService {
         nombre: 'Laptop',
         descripcion: 'Computadora portátil',
         precio: 650.00,
-        imagen: '',
+        imagen: 'assets/images/laptop.jpg',
       ),
       Producto(
         id: 2,
         nombre: 'Mouse',
         descripcion: 'Mouse inalámbrico',
         precio: 15.00,
-        imagen: '',
+        imagen: 'assets/images/mouse.jpg',
       ),
       Producto(
         id: 3,
         nombre: 'Teclado',
         descripcion: 'Teclado USB',
         precio: 25.00,
-        imagen: '',
+        imagen: 'assets/images/teclado.jpg',
       ),
       Producto(
         id: 4,
         nombre: 'Monitor',
         descripcion: 'Monitor de 24 pulgadas',
         precio: 150.00,
-        imagen: '',
+        imagen: 'assets/images/monitor.jpg',
       ),
     ];
   }
