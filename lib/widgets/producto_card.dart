@@ -22,38 +22,70 @@ class ProductoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: ListTile(
 
-        // Imagen del producto
-leading: Image.asset(
-  producto.imagen,
-  width: 60,
-  height: 60,
-  fit: BoxFit.contain,
-),
+      // Elevación de la tarjeta
+      elevation: 3,
 
-        // Nombre del producto
-        title: Text(producto.nombre),
+      child: Padding(
+        padding: const EdgeInsets.all(10),
 
-        // Descripción del producto
-        subtitle: Text(producto.descripcion),
+        // Distribuimos los elementos verticalmente
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
 
-        // Precio del producto
-        trailing: Text(
-          '\$${producto.precio.toStringAsFixed(2)}',
-        ),
-
-        // Al presionar la tarjeta se abre el detalle
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => DetalleProductoScreen(
-                producto: producto,
+            // Imagen del producto
+            Expanded(
+              child: Image.asset(
+                producto.imagen,
+                fit: BoxFit.contain,
               ),
             ),
-          );
-        },
+
+            const SizedBox(height: 8),
+
+            // Nombre del producto
+            Text(
+              producto.nombre,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 5),
+
+            // Precio del producto
+            Text(
+              '\$${producto.precio.toStringAsFixed(2)}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.blue,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            // Botón para abrir el detalle del producto
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        DetalleProductoScreen(
+                      producto: producto,
+                    ),
+                  ),
+                );
+              },
+              child: const Text('Ver detalle'),
+            ),
+          ],
+        ),
       ),
     );
   }

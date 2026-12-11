@@ -49,19 +49,38 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
 
-      // Mostramos la lista de productos
-      body: ListView.builder(
+      // Mostramos los productos en una cuadrícula
+body: GridView.builder(
 
-        // Cantidad de productos disponibles
-        itemCount: productos.length,
+  // Espacio alrededor del catálogo
+  padding: const EdgeInsets.all(10),
 
-        // Construimos una tarjeta para cada producto
-        itemBuilder: (context, index) {
-          return ProductoCard(
-            producto: productos[index],
-          );
-        },
-      ),
+  // Configuración de la cuadrícula
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+
+    // Cantidad de columnas
+    crossAxisCount: 2,
+
+    // Separación horizontal
+    crossAxisSpacing: 10,
+
+    // Separación vertical
+    mainAxisSpacing: 10,
+
+    // Proporción de las tarjetas
+    childAspectRatio: 0.8,
+  ),
+
+  // Cantidad de productos disponibles
+  itemCount: productos.length,
+
+  // Construimos una tarjeta para cada producto
+  itemBuilder: (context, index) {
+    return ProductoCard(
+      producto: productos[index],
+    );
+  },
+),
     );
   }
 }
