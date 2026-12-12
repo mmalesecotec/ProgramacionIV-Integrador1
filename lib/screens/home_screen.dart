@@ -1,11 +1,20 @@
 // Importamos los componentes de Flutter
 import 'package:flutter/material.dart';
 
+// Importamos Provider para leer el estado del carrito
+import 'package:provider/provider.dart';
+
 // Importamos el modelo de producto
 import '../models/producto.dart';
 
+// Importamos el administrador del carrito
+import '../providers/carrito_provider.dart';
+
 // Importamos el servicio de productos
 import '../services/producto_service.dart';
+
+// Importamos el filtro reutilizable de categorías
+import '../widgets/filtro_categorias.dart';
 
 // Importamos la tarjeta de producto
 import '../widgets/producto_card.dart';
@@ -28,6 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
   // Categoría seleccionada inicialmente
   String categoriaSeleccionada = 'Todos';
 
+  // Estado de carga de la API externa
+  bool cargandoApi = false;
+
   // Categorías disponibles
   final List<String> categorias = [
     'Todos',
@@ -35,7 +47,8 @@ class _HomeScreenState extends State<HomeScreen> {
     'Accesorios',
     'Otros',
   ];
-    // Cargamos inicialmente los productos locales
+
+  // Cargamos inicialmente los productos locales
   final List<Producto> productos =
       ProductoService().obtenerProductos();
 
@@ -46,23 +59,36 @@ class _HomeScreenState extends State<HomeScreen> {
     cargarProductosApi();
   }
 
-  // Obtenemos los productos externos de DummyJSON
+  // Obtenemos los productos externos de DummyJSON con manejo de estado y error
   Future<void> cargarProductosApi() async {
-    final productosApi =
-        await ProductoService().obtenerProductosApi();
-
-    // Verificamos que la pantalla continúe activa
-    if (!mounted) return;
-
-    // Agregamos los productos externos al catálogo
     setState(() {
-      productos.addAll(productosApi);
+      cargandoApi = true;
     });
+
+    try {
+      final productosApi =
+          await ProductoService().obtenerProductosApi();
+
+      // Verificamos que la pantalla continúe activa
+      if (!mounted) return;
+
+      // Agregamos los productos externos al catálogo
+      setState(() {
+        productos.addAll(productosApi);
+      });
+    } catch (_) {
+      // Si falla la red, se conservan los productos cargados localmente
+    } finally {
+      if (mounted) {
+        setState(() {
+          cargandoApi = false;
+        });
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    
     // Filtramos los productos según la categoría seleccionada
     final List<Producto> productosFiltrados = categoriaSeleccionada == 'Todos'
         ? productos
@@ -75,14 +101,13 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Catálogo Tecnológico'),
 
-        // Botón para acceder al carrito de compras
+        // Botones de navegación rápida en la barra superior
         actions: [
           // Botón para acceder al historial de compras
           IconButton(
             icon: const Icon(Icons.history),
             tooltip: 'Historial de compras',
             onPressed: () {
-              // Abrimos la pantalla del historial
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -91,14 +116,24 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             },
           ),
-          IconButton(
-            icon: const Icon(Icons.shopping_cart),
-
-            onPressed: () {
-              // Abrimos la pantalla del carrito
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const CarritoScreen()),
+          // Botón con contador dinámico de productos en el carrito
+          Consumer<CarritoProvider>(
+            builder: (context, carrito, _) {
+              return IconButton(
+                tooltip: 'Carrito de compras',
+                icon: Badge(
+                  isLabelVisible: carrito.cantidad > 0,
+                  label: Text('${carrito.cantidad}'),
+                  child: const Icon(Icons.shopping_cart),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const CarritoScreen(),
+                    ),
+                  );
+                },
               );
             },
           ),
@@ -107,33 +142,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
       body: Column(
         children: [
-          // Filtros por categorías
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: GridView.count(
-              crossAxisCount: 2,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 8,
-              childAspectRatio: 4,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
+          if (cargandoApi) const LinearProgressIndicator(minHeight: 2),
 
-              children: categorias.map((categoria) {
-                return ChoiceChip(
-                  label: Center(child: Text(categoria)),
-                  padding: EdgeInsets.zero,
-                  labelPadding: EdgeInsets.zero,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  showCheckmark: false,
-                  selected: categoriaSeleccionada == categoria,
-                  onSelected: (seleccionado) {
-                    setState(() {
-                      categoriaSeleccionada = categoria;
-                    });
-                  },
-                );
-              }).toList(),
-            ),
+          // Filtros por categorías
+          FiltroCategorias(
+            categorias: categorias,
+            categoriaSeleccionada: categoriaSeleccionada,
+            onCategoriaSeleccionada: (categoria) {
+              setState(() {
+                categoriaSeleccionada = categoria;
+              });
+            },
           ),
 
           // Mostramos los productos filtrados
