@@ -73,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       // Barra superior de la aplicación
       appBar: AppBar(
-        title: const Text('Catálogo Tienda'),
+        title: const Text('Catálogo Tecnológico'),
 
         // Botón para acceder al carrito de compras
         actions: [

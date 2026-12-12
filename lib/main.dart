@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       // Nombre de la aplicación
-      title: 'Catálogo Tienda',
+      title: 'Catálogo Tecnológico',
 
       // Ocultamos la etiqueta DEBUG
       debugShowCheckedModeBanner: false,
