@@ -44,4 +44,28 @@ class Producto {
       categoria: categoria,
     );
   }
+ 
+  // Convierte producto en datos para el almacenamiento local
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'nombre': nombre,
+      'descripcion': descripcion,
+      'precio': precio,
+      'imagen': imagen,
+      'categoria': categoria,
+    };
+  }
+
+  // Recupera producto desde el almacenamiento local
+  factory Producto.fromMap(Map<String, dynamic> map) {
+    return Producto(
+      id: map['id'],
+      nombre: map['nombre'],
+      descripcion: map['descripcion'],
+      precio: (map['precio'] as num).toDouble(),
+      imagen: map['imagen'],
+      categoria: map['categoria'],
+    );
+  } 
 }

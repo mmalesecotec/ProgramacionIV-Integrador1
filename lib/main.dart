@@ -11,11 +11,21 @@ import 'providers/carrito_provider.dart';
 import 'screens/home_screen.dart';
 
 // Función principal de la aplicación
-void main() {
+Future<void> main() async {
+
+  // Inicializamos los componentes de Flutter
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Creamos el administrador del carrito
+  final carritoProvider = CarritoProvider();
+
+  // Recuperamos el carrito y el historial almacenados
+  await carritoProvider.cargarDatos();
+
   runApp(
-    // Permite compartir el carrito con toda la aplicación
-    ChangeNotifierProvider(
-      create: (context) => CarritoProvider(),
+    // Compartimos el carrito recuperado con toda la aplicación
+    ChangeNotifierProvider.value(
+      value: carritoProvider,
       child: const MyApp(),
     ),
   );
