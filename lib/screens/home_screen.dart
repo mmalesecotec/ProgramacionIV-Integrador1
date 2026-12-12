@@ -1,6 +1,12 @@
 // Importamos los componentes de Flutter
 import 'package:flutter/material.dart';
 
+// Importamos la dependencia Provider
+import 'package:provider/provider.dart';
+
+// Importamos el administrador del carrito
+import '../providers/carrito_provider.dart';
+
 // Importamos el modelo de producto
 import '../models/producto.dart';
 
@@ -62,7 +68,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    
+    // Cantidad de productos que hay en el carrito
+    final int cantidadCarrito = context.watch<CarritoProvider>().cantidad;
+
     // Filtramos los productos según la categoría seleccionada
     final List<Producto> productosFiltrados = categoriaSeleccionada == 'Todos'
         ? productos
@@ -92,7 +100,13 @@ class _HomeScreenState extends State<HomeScreen> {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.shopping_cart),
+            tooltip: 'Carrito de compras',
+            // Mostramos la cantidad de productos solo si el carrito tiene elementos
+            icon: Badge(
+              isLabelVisible: cantidadCarrito > 0,
+              label: Text('$cantidadCarrito'),
+              child: const Icon(Icons.shopping_cart),
+            ),
 
             onPressed: () {
               // Abrimos la pantalla del carrito

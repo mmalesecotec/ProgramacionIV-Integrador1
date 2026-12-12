@@ -34,7 +34,9 @@ class DetalleProductoScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(16),
 
-        child: Column(
+        // Permite desplazar el contenido si la descripción es larga
+        child: SingleChildScrollView(
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
@@ -114,6 +116,7 @@ class DetalleProductoScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
         ),
       ),
     );
