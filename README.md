@@ -15,7 +15,7 @@ Catálogo Tecnológico es una aplicación móvil desarrollada en Flutter que per
 - Actividad: Actividad Integradora
 - Colaboradores:
   - wecheverria-ecotec
-  - jbarragan1981 (aporte pendiente de revisión)
+  - capizisaac (colaboración iniciada, aporte no concretado por incompatibilidad del SDK).
 
 ## 3. Capturas de la aplicación
 
@@ -213,6 +213,7 @@ Los aportes fueron revisados, probados en el emulador y posteriormente incorpora
 
 ### Aportes realizados
 
+### Primera colaboración
 Se colaboró en el proyecto BrisaEssencia-App del compañero wecheverria-ecotec, realizando los siguientes aportes:
 
 - Implementación del almacenamiento local de reservas mediante SharedPreferences.
@@ -223,6 +224,20 @@ Cada aporte fue registrado mediante un commit independiente. Los cambios fueron 
 
 - [Repositorio BrisaEssencia-App](https://github.com/wecheverria-ecotec/BrisaEssencia-App)
 - [Pull Request enviado #8](https://github.com/wecheverria-ecotec/BrisaEssencia-App/pull/8)
+
+### Segunda colaboración
+
+Se inició una segunda colaboración con el compañero capizisaac, propietario del proyecto rick-and-morty-flutter.
+
+Se aceptó la invitación como colaborador y se clonó correctamente el repositorio mediante GitHub Desktop.
+
+Al ejecutar flutter pub get, se presentó una incompatibilidad entre la versión de Dart instalada en nuestro equipo (3.12.2) y la versión requerida por el proyecto del compañero (^3.14.0).
+
+Se decidió no actualizar el entorno de desarrollo para evitar posibles incompatibilidades con nuestro proyecto, debido a que se encuentra en la etapa final de entrega.
+
+Por este motivo, no se concretó el segundo aporte de código. Las evidencias de esta dificultad técnica se incluyen en el informe final.
+
+- [Repositorio rick-and-morty-flutter](https://github.com/capizisaac/rick-and-morty-flutter)
 
 
 ## 9. Declaración de uso de inteligencia artificial
