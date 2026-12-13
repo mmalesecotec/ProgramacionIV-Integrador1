@@ -1,3 +1,4 @@
+
 // Importamos los componentes de Flutter
 import 'package:flutter/material.dart';
 
@@ -6,6 +7,9 @@ import 'package:provider/provider.dart';
 
 // Importamos el administrador del carrito
 import 'providers/carrito_provider.dart';
+
+// Importamos el administrador del tema
+import 'providers/theme_provider.dart';
 
 // Importamos nuestra pantalla de inicio
 import 'screens/home_screen.dart';
@@ -23,9 +27,12 @@ Future<void> main() async {
   await carritoProvider.cargarDatos();
 
   runApp(
-    // Compartimos el carrito recuperado con toda la aplicación
-    ChangeNotifierProvider.value(
-      value: carritoProvider,
+    // Compartimos el carrito y el tema con toda la aplicación
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: carritoProvider),
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+      ],
       child: const MyApp(),
     ),
   );
@@ -43,6 +50,17 @@ class MyApp extends StatelessWidget {
 
       // Ocultamos la etiqueta DEBUG
       debugShowCheckedModeBanner: false,
+
+      // Configuramos el modo claro
+      theme: ThemeData.light(),
+
+      // Configuramos el modo oscuro
+      darkTheme: ThemeData.dark(),
+
+      // Aplicamos el tema seleccionado
+      themeMode: context.watch<ThemeProvider>().modoOscuro
+          ? ThemeMode.dark
+          : ThemeMode.light,
 
       // Establecemos la pantalla de inicio
       home: const HomeScreen(),

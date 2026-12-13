@@ -1,3 +1,4 @@
+
 // Importamos los componentes de Flutter
 import 'package:flutter/material.dart';
 
@@ -9,6 +10,9 @@ import '../models/producto.dart';
 
 // Importamos el administrador del carrito
 import '../providers/carrito_provider.dart';
+
+// Importamos el administrador del tema
+import '../providers/theme_provider.dart';
 
 // Importamos el servicio de productos
 import '../services/producto_service.dart';
@@ -103,6 +107,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
         // Botones de navegación rápida en la barra superior
         actions: [
+          // Botón para cambiar el tema de la aplicación
+          IconButton(
+            icon: Icon(
+              context.watch<ThemeProvider>().modoOscuro
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+            tooltip: 'Cambiar tema',
+            onPressed: () {
+              context.read<ThemeProvider>().cambiarTema();
+            },
+          ),
+
           // Botón para acceder al historial de compras
           IconButton(
             icon: const Icon(Icons.history),
@@ -116,6 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             },
           ),
+
           // Botón con contador dinámico de productos en el carrito
           Consumer<CarritoProvider>(
             builder: (context, carrito, _) {
