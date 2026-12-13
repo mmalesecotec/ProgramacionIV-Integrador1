@@ -26,12 +26,18 @@ Future<void> main() async {
   // Recuperamos el carrito y el historial almacenados
   await carritoProvider.cargarDatos();
 
+  // Creamos el administrador del tema
+  final themeProvider = ThemeProvider();
+
+  // Recuperamos el tema almacenado
+  await themeProvider.cargarTema();
+
   runApp(
     // Compartimos el carrito y el tema con toda la aplicación
     MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: carritoProvider),
-        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider.value(value: themeProvider),
       ],
       child: const MyApp(),
     ),
