@@ -1,7 +1,7 @@
 // Librerías para consumir la API y convertir datos JSON
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-
+import 'package:flutter/foundation.dart';
 // Importamos el modelo de producto
 import '../models/producto.dart';
 
@@ -79,7 +79,7 @@ class ProductoService {
         }
       } catch (e) {
         // Controlamos los errores de conexión
-        print('Error al obtener productos: $e');
+        debugPrint('Error al obtener productos: $e');
       }
     }
 
