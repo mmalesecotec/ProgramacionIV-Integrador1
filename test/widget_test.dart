@@ -1,30 +1,37 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter/material.dart';
+// Importamos las herramientas para realizar pruebas
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:programacioniv_integrador1/main.dart';
+// Importamos el servicio de productos
+import 'package:programacioniv_integrador1/services/producto_service.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  // Comprobamos que existen los productos locales
+  test('Verificar productos del catalogo local', () {
+    final productos = ProductoService().obtenerProductos();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(productos.length, 4);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  // Comprobamos el filtro de computadoras
+  test('Verificar categoria de computadoras', () {
+    final productos = ProductoService().obtenerProductos();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    final computadoras = productos.where(
+      (producto) => producto.categoria == 'Computadoras',
+    );
+
+    expect(computadoras, isNotEmpty);
+  });
+
+  // Comprobamos el filtro de accesorios
+  test('Verificar categoria de accesorios', () {
+    final productos = ProductoService().obtenerProductos();
+
+    final accesorios = productos.where(
+      (producto) => producto.categoria == 'Accesorios',
+    );
+
+    expect(accesorios, isNotEmpty);
   });
 }
