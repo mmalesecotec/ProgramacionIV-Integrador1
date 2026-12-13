@@ -1,46 +1,48 @@
 import 'package:flutter/material.dart';
 
-/// Widget reutilizable y accesible para filtrar productos por categoría.
 class FiltroCategorias extends StatelessWidget {
+  final List<String> categorias;
+  final String categoriaSeleccionada;
+  final ValueChanged<String> onCategoriaSeleccionada;
+  final bool visible;
+
   const FiltroCategorias({
     super.key,
     required this.categorias,
     required this.categoriaSeleccionada,
     required this.onCategoriaSeleccionada,
+    this.visible = true,
   });
-
-  final List<String> categorias;
-  final String categoriaSeleccionada;
-  final ValueChanged<String> onCategoriaSeleccionada;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      container: true,
-      label: 'Filtro de categorías de productos',
-      child: Padding(
-        padding: const EdgeInsets.all(10),
-        child: GridView.count(
-          crossAxisCount: 2,
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 8,
-          childAspectRatio: 4,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          children: categorias.map((categoria) {
-            final seleccionada = categoriaSeleccionada == categoria;
-            return ChoiceChip(
-              label: Center(child: Text(categoria)),
-              padding: EdgeInsets.zero,
-              labelPadding: EdgeInsets.zero,
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              showCheckmark: false,
-              selected: seleccionada,
-              onSelected: (_) => onCategoriaSeleccionada(categoria),
-            );
-          }).toList(),
-        ),
-      ),
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeInOut,
+      child: visible
+          ? SizedBox(
+              height: 52,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                itemCount: categorias.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final categoria = categorias[index];
+                  final seleccionada = categoriaSeleccionada == categoria;
+
+                  return ChoiceChip(
+                    label: Text(categoria),
+                    selected: seleccionada,
+                    onSelected: (_) => onCategoriaSeleccionada(categoria),
+                  );
+                },
+              ),
+            )
+          : const SizedBox.shrink(),
     );
   }
 }
