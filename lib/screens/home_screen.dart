@@ -44,6 +44,9 @@ class _HomeScreenState extends State<HomeScreen> {
   // Estado de carga de la API externa
   bool cargandoApi = false;
 
+  // Estado de error de la API externa
+  bool errorApi = false;
+
   // Categorías disponibles
   final List<String> categorias = [
     'Todos',
@@ -63,10 +66,11 @@ class _HomeScreenState extends State<HomeScreen> {
     cargarProductosApi();
   }
 
-  // Obtenemos los productos externos de DummyJSON con manejo de estado y error
+  // Obtenemos los productos externos de DummyJSON
   Future<void> cargarProductosApi() async {
     setState(() {
       cargandoApi = true;
+      errorApi = false;
     });
 
     try {
@@ -76,13 +80,24 @@ class _HomeScreenState extends State<HomeScreen> {
       // Verificamos que la pantalla continúe activa
       if (!mounted) return;
 
-      // Agregamos los productos externos al catálogo
       setState(() {
-        productos.addAll(productosApi);
+        // Verificamos si se recibieron productos externos
+        if (productosApi.isEmpty) {
+          errorApi = true;
+        } else {
+          // Agregamos los productos externos al catálogo
+          productos.addAll(productosApi);
+        }
       });
     } catch (_) {
-      // Si falla la red, se conservan los productos cargados localmente
+      // Mostramos un aviso si falla la carga
+      if (mounted) {
+        setState(() {
+          errorApi = true;
+        });
+      }
     } finally {
+      // Finalizamos el estado de carga
       if (mounted) {
         setState(() {
           cargandoApi = false;
@@ -94,11 +109,13 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     // Filtramos los productos según la categoría seleccionada
-    final List<Producto> productosFiltrados = categoriaSeleccionada == 'Todos'
-        ? productos
-        : productos
-              .where((producto) => producto.categoria == categoriaSeleccionada)
-              .toList();
+    final List<Producto> productosFiltrados =
+        categoriaSeleccionada == 'Todos'
+            ? productos
+            : productos
+                .where((producto) =>
+                    producto.categoria == categoriaSeleccionada)
+                .toList();
 
     return Scaffold(
       // Barra superior de la aplicación
@@ -160,7 +177,30 @@ class _HomeScreenState extends State<HomeScreen> {
 
       body: Column(
         children: [
-          if (cargandoApi) const LinearProgressIndicator(minHeight: 2),
+          // Indicador de carga de productos externos
+          if (cargandoApi)
+            const LinearProgressIndicator(minHeight: 2),
+
+          // Aviso cuando no se pueden cargar los productos externos
+          if (errorApi)
+            const Padding(
+              padding: EdgeInsets.all(10),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.wifi_off,
+                    color: Colors.orange,
+                  ),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'No se pudieron cargar los productos externos. '
+                      'Se muestran los productos locales.',
+                    ),
+                  ),
+                ],
+              ),
+            ),
 
           // Filtros por categorías
           FiltroCategorias(
@@ -180,7 +220,8 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: const EdgeInsets.all(10),
 
               // Configuración de la cuadrícula
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate:
+                  const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 10,
                 mainAxisSpacing: 10,
@@ -192,7 +233,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Construimos una tarjeta para cada producto
               itemBuilder: (context, index) {
-                return ProductoCard(producto: productosFiltrados[index]);
+                return ProductoCard(
+                  producto: productosFiltrados[index],
+                );
               },
             ),
           ),
